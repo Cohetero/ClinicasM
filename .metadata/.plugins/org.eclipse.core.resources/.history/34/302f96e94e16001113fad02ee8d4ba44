@@ -1,0 +1,5 @@
+package com.mx.Pacientes.service;
+
+public class PacienteServicio {
+
+}

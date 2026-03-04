@@ -1,0 +1,5 @@
+package com.mx.Clinicas.dao;
+
+public class ClinicaDao {
+
+}

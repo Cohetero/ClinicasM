@@ -1,0 +1,5 @@
+package com.mx.Pacientes.controller;
+
+public class PacienteController {
+
+}

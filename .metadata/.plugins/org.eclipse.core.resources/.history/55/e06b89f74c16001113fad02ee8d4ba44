@@ -1,0 +1,5 @@
+package com.mx.Pacientes.dto;
+
+public class Respuesta {
+
+}

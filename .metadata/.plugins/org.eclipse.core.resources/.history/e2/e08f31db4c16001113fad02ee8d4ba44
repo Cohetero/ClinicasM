@@ -1,0 +1,9 @@
+package com.mx.Pacientes.dao;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.mx.Pacientes.entidad.Paciente;
+
+public interface PacienteDao extends JpaRepository<Paciente, String>{
+
+}

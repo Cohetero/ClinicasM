@@ -1,0 +1,14 @@
+package com.mx.Medicos.service;
+
+import org.springframework.stereotype.Service;
+
+import com.mx.Medicos.dao.MedicoDao;
+
+@Service
+public class MedicoService {
+	private MedicoDao medicoDao;
+	
+	public MedicoService (MedicoDao medicoDao) {
+		this.medicoDao = medicoDao;
+	}
+}

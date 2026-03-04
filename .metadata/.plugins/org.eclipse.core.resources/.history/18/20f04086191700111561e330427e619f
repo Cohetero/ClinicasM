@@ -1,0 +1,5 @@
+package com.mx.Medicos.dao;
+
+public class MedicoDao {
+
+}

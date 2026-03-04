@@ -1,0 +1,67 @@
+package com.mx.Medicos.service;
+
+import java.util.List;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+
+import com.mx.Medicos.dao.MedicoDao;
+import com.mx.Medicos.dto.Respuesta;
+import com.mx.Medicos.entidad.Medico;
+
+@Service
+public class MedicoService {
+	private MedicoDao medicoDao;
+	
+	public MedicoService (MedicoDao medicoDao) {
+		this.medicoDao = medicoDao;
+	}
+	
+	public ResponseEntity<List<Medico>> listar(){
+		if(medicoDao.findAll().isEmpty()) {
+			return ResponseEntity.noContent().build();
+		}
+		return ResponseEntity.ok(medicoDao.findAll());
+	}
+	
+	public Respuesta guardar(Medico medico) {
+		Respuesta rs = new Respuesta();
+		if(medicoDao.existsById(medico.getIdMedico())) {
+			rs.setMensaje("El medico no se agrego por que ya existe su id");
+			rs.setSuccess(false);
+			rs.setObj(medico.getIdMedico());
+			return rs;
+		}
+		for(Medico m : medicoDao.findAll()) {
+			if(medico.getNombre().equalsIgnoreCase(m.getNombre()) &&
+				medico.getApellido().equalsIgnoreCase(m.getApellido())) {
+				rs.setMensaje("El medico no se agrego porque su nombre y apellido ya existen");
+				rs.setSuccess(false);
+				rs.setObj(m);
+				return rs;
+			}
+		}
+		medicoDao.save(medico);
+		rs.setMensaje("El medico ha sifo agregado");
+		rs.setSuccess(true);
+		rs.setObj(medico);
+		return rs;
+	}
+	
+	public Respuesta editar(Medico medico) {
+		Respuesta rs = new Respuesta();
+		if(medicoDao.existsById(medico.getIdMedico())) {
+			for(Medico m: medicoDao.findAll()) {
+				if(medico.getIdMedico() != m.getIdMedico()) {
+					if(medico.getNombre().equalsIgnoreCase(m.getNombre()) &&
+						medico.getApellido().equalsIgnoreCase(m.getApellido())) {
+						rs.setMensaje("El medico no se edito porque ese nombre y apellido ya existen");
+						rs.setSuccess(false);
+						rs.setObj(m);
+						retrun rs;
+					}
+				}
+			}
+		}
+	}
+}

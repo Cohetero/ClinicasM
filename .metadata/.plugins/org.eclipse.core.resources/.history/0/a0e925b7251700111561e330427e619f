@@ -1,0 +1,5 @@
+package com.mx.Medicos.config;
+
+public class RestTemplateConfig {
+
+}
