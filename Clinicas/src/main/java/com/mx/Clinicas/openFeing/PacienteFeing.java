@@ -10,6 +10,6 @@ import com.mx.Clinicas.dto.PacienteModel;
 
 @FeignClient(name = "Pacientes", url = "http://localhost:9001",path = "/pacientes")
 public interface PacienteFeing {
-	@GetMapping("bucarPorClinica/{numero}")
+	@GetMapping("buscarPorClinica/{numero}")
 	public List<PacienteModel> buscarPacientes(@PathVariable("numero")long numero);
 }

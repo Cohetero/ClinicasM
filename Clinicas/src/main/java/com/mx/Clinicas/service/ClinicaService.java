@@ -129,7 +129,7 @@ public class ClinicaService {
 	
 	public ResponseEntity<List<MedicalModel>>buscarMedicos(long numero){
 		List<MedicalModel>medicos = medicoFeing.buscarMedicos(numero);
-		if(medicos != null) {
+		if(medicos == null) {
 			return ResponseEntity.noContent().build();
 		}
 		return ResponseEntity.ok(medicos);
