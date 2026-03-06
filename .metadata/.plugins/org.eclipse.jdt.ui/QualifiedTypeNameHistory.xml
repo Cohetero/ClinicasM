@@ -2,4 +2,5 @@
 <qualifiedTypeNameHistroy>
     <fullyQualifiedTypeName name="org.springframework.data.jpa.repository.JpaRepository"/>
     <fullyQualifiedTypeName name="org.springframework.http.converter.feed.RssChannelHttpMessageConverter"/>
+    <fullyQualifiedTypeName name="com.mx.Pacientes.dto.MedicoModel"/>
 </qualifiedTypeNameHistroy>

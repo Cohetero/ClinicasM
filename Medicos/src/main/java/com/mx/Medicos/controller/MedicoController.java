@@ -19,7 +19,6 @@ import com.mx.Medicos.service.MedicoService;
 
 @RestController
 @RequestMapping("medicos")
-@CrossOrigin
 public class MedicoController {
 	@Autowired
 	MedicoService service;

@@ -4,17 +4,22 @@ import java.util.List;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
 
 import com.mx.Pacientes.dao.PacienteDao;
+import com.mx.Pacientes.dto.ClinicaModel;
+import com.mx.Pacientes.dto.MedicoModel;
 import com.mx.Pacientes.dto.Respuesta;
 import com.mx.Pacientes.entidad.Paciente;
 
 @Service
 public class PacienteServicio {
 	private PacienteDao pacienteDao;
+	private RestTemplate resTemplate;
 	
-	public PacienteServicio(PacienteDao pacienteDao) {
+	public PacienteServicio(PacienteDao pacienteDao, RestTemplate restTemplate) {
 		this.pacienteDao = pacienteDao;
+		this.resTemplate = restTemplate;
 	}
 	
 	public ResponseEntity<List<Paciente>> listar(){
@@ -26,6 +31,22 @@ public class PacienteServicio {
 	
 	public Respuesta guardar(Paciente paciente) {
 		Respuesta rs = new Respuesta();
+		MedicoModel medico = resTemplate.getForObject("http://localhost:9002/medicos/buscar/"+paciente.getIdMedico(), MedicoModel.class);
+		
+		if(medico == null) {
+			rs.setMensaje("El medico que le asignas al paciente no existe");
+			rs.setSuccess(false);
+			rs.setObj(paciente.getIdMedico());
+			return rs;
+		}
+		
+		ClinicaModel clinica = resTemplate.getForObject("http://localhost:9003/clinica/buscar/"+paciente.getNumeroClinica(), ClinicaModel.class);
+		if(clinica == null) {
+			rs.setMensaje("La clinica que le asignas al paciente no existe");
+			rs.setSuccess(false);
+			rs.setObj(paciente.getNumeroClinica());
+		}
+		
 		if(pacienteDao.existsById(paciente.getCurp())) {
 			rs.setMensaje("El paciente no se agrego por que su curp ya existe");
 			rs.setSuccess(false);
@@ -42,6 +63,21 @@ public class PacienteServicio {
 	public Respuesta editar(Paciente paciente) {
 		Respuesta rs = new Respuesta();
 		if(pacienteDao.existsById(paciente.getCurp())) {
+			MedicoModel medico = resTemplate.getForObject("http://localhost:9002/medicos/buscar/"+paciente.getIdMedico(), MedicoModel.class);
+			if(medico == null) {
+				rs.setMensaje("El medico que le asignas al paciente no existe");
+				rs.setSuccess(false);
+				rs.setObj(paciente.getIdMedico());
+				return rs;
+			}
+			
+			ClinicaModel clinica = resTemplate.getForObject("http://localhost:9003/clinica/buscar/"+paciente.getNumeroClinica(), ClinicaModel.class);
+			if(clinica == null) {
+				rs.setMensaje("La clinica que le asignas al paciente no existe");
+				rs.setSuccess(false);
+				rs.setObj(paciente.getNumeroClinica());
+			}
+			
 			pacienteDao.save(paciente);
 			rs.setMensaje("El paciente ha sido editado");
 			rs.setSuccess(true);

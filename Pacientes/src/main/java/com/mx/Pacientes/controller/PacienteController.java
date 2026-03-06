@@ -18,7 +18,6 @@ import com.mx.Pacientes.service.PacienteServicio;
 
 @RestController
 @RequestMapping("pacientes")
-@CrossOrigin
 public class PacienteController {
 	@Autowired
 	PacienteServicio servicio;
@@ -51,5 +50,10 @@ public class PacienteController {
 	@GetMapping("buscarPorClinica/{numero}")
 	public ResponseEntity<List<Paciente>> buscarporClinicas(@PathVariable("numero")long numero){
 		return servicio.buscarPorClinica(numero);
-	}		
+	}
+	
+	@GetMapping("buscar/{curp}")
+	public ResponseEntity<Paciente> buscar(@PathVariable("curp")String curp){
+		return servicio.buscar(curp);
+	}
 }	
